@@ -1,0 +1,24 @@
+# Day 27 · ngưỡng của nhóm (Nhánh C). Mỗi dòng một lý do lấy từ track_health_01..04.csv và phân tích 4 sequence.
+calib_deg: 0.5          # tiêu chí lô, không đổi (≈ 9 px tại tâm ảnh với fx = 1000 px)
+calib_min_frames: 3     # lý do: trên seq 02 sạch nhiễu đơn lẻ cao nhất 4.48 px chỉ kéo dài 1 frame; 3 frame liên tiếp (0.3 s) lọc nhiễu đơn khung mà vẫn bắt kịp bước nhảy calib/sync
+moving_px: 5.5          # lý do: trên 11/12 camera sạch (gồm toàn bộ seq 02), max(moving-static) = 4.48 px và 0 frame > 5.0 px; seq 03 cam05 lệch đồng bộ đạt 6.5–13.8 px (trung vị 9.7 px)
+moving_speed_ms: 1.5    # lý do: 25/41 track đứng yên có speed_ms trong [0.00, 0.75] m/s, 16/41 track xe chạy trong [6.77, 13.36] m/s; mốc 1.5 m/s nằm giữa khoảng trống tách biệt hai nhóm
+size_cv: 0.05           # lý do: 38/41 track có size_cv = 0.0000, 2 track đổi ID (seq03:T4,T6) chỉ 0.021, riêng seq01:T3 trôi kích thước đạt 0.1111 (+25% dài); mốc 0.05 (2*cv=10%) tách gọn đuôi phân bố
+yaw_jump_deg: 120       # lý do: 40/41 track có max_yaw_jump_deg = 0.0°, chỉ 1 track bất thường (seq03:T2) nhảy 180.0° ở f06 và f10; mốc 120° lọc chuyển hướng thường và bắt lỗi lật ~180°
+v_max_car_ms: 35        # lý do: 39/41 track bình thường có tốc độ bước tối đa <= 14.07 m/s (~51 km/h), 2 track đổi ID (seq03:T4,T6) vọt lên 84.45 m/s; hạ từ 50 xuống 35 m/s (126 km/h) vẫn 0 cờ sai trên seq 02 sạch nhưng nhạy hơn với ID swap ở cự ly gần trên hold-out
+no_support_frames: 3    # lý do: 40/41 track có >= 20 điểm LiDAR ở mọi frame, riêng seq04:T90 có 0 điểm suốt 8 frame liên tiếp (f04–11); 3 frame liên tiếp tránh báo nhầm che khuất tạm 1–2 frame
+min_points: 10
+match_gate_px: 120
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
+# Tham số cho 5 luật mở rộng Nhánh C (hiệu chuẩn 0 cờ sai trên seq 02 sạch)
+cusum_mu0: 2.5
+cusum_k: 2.5
+cusum_h: 12.0
+sync_slope_min: 0.5
+sync_dt_ms_min: 80.0
+span_gap_l: 0.8
+span_gap_w: 0.5
+min_iou_2d3d: 0.25
+a_max_car_ms2: 80.0
+ground_tol_m: 0.35
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support, calib_cusum, sync_regression, lidar_span_mismatch, iou_2d_3d_drop, physics_continuity]

@@ -1,0 +1,8 @@
+seq,kind,cam,track_id,frame_from,frame_to,rule,value,checked,correct
+sequence_03,sync,cam05,,0,9,moving_only,moving-static 9.7 px,yes,yes
+sequence_03,label,,2,6,9,yaw_flip,heading jump > threshold,yes,yes
+sequence_03,label,,4,11,12,implied_speed,84 m/s,yes,yes
+sequence_03,label,,6,11,12,implied_speed,84 m/s,yes,yes
+sequence_03,sync,cam05,,0,19,sync_regression,"a=1.98 px/(m/s), b=1.3 px, dt~242 ms",yes,yes
+sequence_03,label,,4,10,12,physics_continuity,accel 850 m/s2,yes,yes
+sequence_03,label,,6,11,13,physics_continuity,accel 844 m/s2,yes,yes

@@ -1,0 +1,11 @@
+seq,frame,track_id,cam,reviewer,reason,finding
+sequence_01,7,4,cam03,P1,"đối chứng trước bước nhảy calib_step trên cam03","hình chiếu cuboid ôm khít cả xe đỗ T4 và xe chạy trên cam03 (cam01/cam05 cũng khớp)"
+sequence_01,8,4,cam03,P1,"xác nhận cờ calib_step và calib_cusum trên cam03 từ f8","toàn bộ hình chiếu cuboid trên cam03 dịch sang phải (~19-24 px) ở cả xe đỗ T4 và xe chạy; cam01 và cam05 vẫn khớp => lỗi calibration SNS"
+sequence_01,12,3,cam01,P1,"xác nhận cờ size_drift và lidar_span_mismatch trên Track 3","cuboid 3D của T3 bị kéo dài thừa ~1.1 m phần trống so với cụm điểm LiDAR (5.44 m vs 4.35 m) => xác nhận lỗi size_drift LBL"
+sequence_02,1,7,cam03,P1,"đối chứng sequence_02 sạch (0 cờ từ 11 luật)","cuboid ôm khít thân xe trên cam03 (cả xe đỗ T4 và xe chạy T7) và cụm điểm LiDAR đều khít => xác nhận sequence_02 sạch (Release)"
+sequence_03,3,10,cam05,P1,"xác nhận cờ moving_only và sync_regression trên cam05","xe đỗ (đỏ/xanh) trên cam05 khớp khít, riêng xe chạy (T10/T7 phía trái) bị trượt hẳn khỏi thân xe dọc hướng chạy; cam01/cam03 đều khớp => lỗi đồng bộ thời gian SNS/PRC"
+sequence_03,7,2,cam01,P1,"xác nhận cờ yaw_flip trên Track 2 (f6-9)","cuboid T2 vẫn ôm thân xe nhưng hướng yaw bị lật ngược 180 độ so với đoạn trước f6 và sau f10 => lỗi nhãn yaw_flip LBL"
+sequence_03,11,4,cam01,P1,"đối chứng vị trí Track 4 và Track 6 ngay trước khi đổi ID (f11)","cuboid T4 và T6 ôm khít hai xe đỗ thật tại hai vị trí tách biệt (23.0,5.3) và (31.5,5.3) trước thời điểm nhảy ID"
+sequence_03,12,6,cam01,P1,"xác nhận cờ implied_speed và physics_continuity trên Track 4 & Track 6 (f11-12)","so với f11, tại f12 hai cuboid vẫn ôm khít đúng hai xe đỗ thật nhưng đã tráo track_id T4 <-> T6 => xác nhận đổi ID (ID swap) LBL"
+sequence_04,5,5,cam01,P1,"xác nhận cờ size_plausible và lidar_span_mismatch trên Track 5","cuboid T5 dài 9.50 m nhô thừa khoảng trống hai đầu trước/sau so với cụm điểm LiDAR thực ở giữa (~4.77 m) => lỗi nhãn hộp quá khổ LBL"
+sequence_04,6,90,cam01,P1,"xác nhận cờ no_support và iou_2d_3d_drop trên Track 90","cuboid T90 nằm hoàn toàn trên mặt đường trống (0 điểm LiDAR bên trong, không có xe trên ảnh cam01/cam05) => xác nhận box ma (ghost) MDL/LBL"
